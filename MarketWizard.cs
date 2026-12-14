@@ -315,8 +315,8 @@ public class MarketWizard : BaseSettingsPlugin<MarketWizardSettings>
                             (Color.Green.ToImguiVec4(60).ToColor()).ToImgui());
                     }
 
-                    drawList.AddPolyline(ref leftPointsXy[0], leftPointsXy.Length, Color.Red.ToImgui(), ImDrawFlags.Closed, 1);
-                    drawList.AddPolyline(ref rightPointsXy[0], rightPointsXy.Length, Color.Green.ToImgui(), ImDrawFlags.Closed, 1);
+                    drawList.AddPolyline(ref leftPointsXy[0], leftPointsXy.Length, Color.Red.ToImgui(), 1, ImDrawFlags.Closed);
+                    drawList.AddPolyline(ref rightPointsXy[0], rightPointsXy.Length, Color.Green.ToImgui(), 1, ImDrawFlags.Closed);
 
 
                     var lineDict = new Dictionary<int, float>();
