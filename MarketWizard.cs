@@ -408,7 +408,7 @@ public class MarketWizard : BaseSettingsPlugin<MarketWizardSettings>
                             ImGui.Text($"{offeredStockItem.ListedCount}");
                         }
 
-                        if (offeredItemStockRest is { ListedCount: > 0 })
+                        if (offeredStock.Any() && offeredItemStockRest is { ListedCount: > 0 })
                         {
                             ImGui.TableNextRow();
                             ImGui.TableNextColumn();
@@ -436,7 +436,7 @@ public class MarketWizard : BaseSettingsPlugin<MarketWizardSettings>
                             ImGui.Text($"{wantedStockItem.ListedCount}");
                         }
 
-                        if (wantedItemStockRest is { ListedCount: > 0 })
+                        if (wantedStock.Any() && wantedItemStockRest is { ListedCount: > 0 })
                         {
                             ImGui.TableNextRow();
                             ImGui.TableNextColumn();
@@ -461,6 +461,8 @@ public class MarketWizard : BaseSettingsPlugin<MarketWizardSettings>
                     var x => x.ToString("F0") + "%%"
                 }}");
             }
+
+            ImGui.End();
         }
 
         DrawCurrencyInfo();
@@ -587,8 +589,9 @@ public class MarketWizard : BaseSettingsPlugin<MarketWizardSettings>
 
                 ImGui.EndTable();
             }
-            ImGui.End();
         }
+
+        ImGui.End();
     }
 
     private void ClearCache()
